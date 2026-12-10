@@ -1,0 +1,5 @@
+.character-card { transition-property: left, top, transform, opacity, filter; transition-duration: .62s; transition-timing-function: cubic-bezier(.2,.75,.18,1); }
+.character-card.is-entering { pointer-events: none; }
+.character-card.is-selected .character-card__inner { transition-duration: .85s; }
+.character-section.is-revealing { animation: profile-reveal 1.1s .08s both; }
+@keyframes profile-reveal { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: translateY(0); } }

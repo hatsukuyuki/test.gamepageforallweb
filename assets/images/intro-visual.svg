@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1100" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="night" x2="0" y2="1"><stop stop-color="#182c26"/><stop offset=".55" stop-color="#25372d"/><stop offset="1" stop-color="#0e1915"/></linearGradient>
+ <radialGradient id="moon"><stop stop-color="#e4d4b0" stop-opacity=".32"/><stop offset=".55" stop-color="#bda77e" stop-opacity=".12"/><stop offset="1" stop-color="#bda77e" stop-opacity="0"/></radialGradient>
+ <linearGradient id="branch" x2="1" y2="0"><stop stop-color="#28382c"/><stop offset=".6" stop-color="#596249"/><stop offset="1" stop-color="#1d2c23"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="26"/></filter>
+</defs>
+<rect width="1800" height="1100" fill="url(#night)"/>
+<circle cx="1260" cy="300" r="390" fill="url(#moon)"/><circle cx="1260" cy="300" r="116" fill="#e7d9bd" opacity=".10"/>
+<g fill="none" stroke="#d8c7a5" stroke-opacity=".12"><path d="M0 820Q380 650 760 800T1800 760" stroke-width="2"/><path d="M0 900Q430 720 880 885T1800 830"/></g>
+<ellipse cx="920" cy="920" rx="790" ry="160" fill="#b6a17a" opacity=".08" filter="url(#soft)"/>
+<!-- 右側老樹枝與層疊花影 -->
+<g fill="none" stroke="url(#branch)" stroke-linecap="round">
+ <path d="M1740 1110C1510 870 1460 650 1350 455C1260 300 1090 240 900 190" stroke-width="35"/>
+ <path d="M1530 860C1650 690 1650 500 1610 350M1420 620C1510 510 1490 360 1430 250M1280 455C1170 450 1070 360 1010 250M1550 790C1400 760 1290 670 1220 555" stroke-width="13"/>
+ <path d="M1640 505C1710 455 1740 360 1730 270M1370 370C1340 250 1260 170 1150 130M1170 385C1050 350 960 280 900 210" stroke-width="8"/>
+</g>
+<!-- 不同季節的花朵剪影 -->
+<g stroke="#d9c6a5" stroke-opacity=".38" stroke-width="2">
+ <g transform="translate(1430 360)" fill="#c78d91" fill-opacity=".24"><circle r="10"/><ellipse cy="-34" rx="20" ry="33"/><ellipse cy="34" rx="20" ry="33"/><ellipse cx="-34" rx="33" ry="20"/><ellipse cx="34" rx="33" ry="20"/><ellipse cx="-25" cy="-25" rx="20" ry="30" transform="rotate(-45 -25 -25)"/><ellipse cx="25" cy="-25" rx="20" ry="30" transform="rotate(45 25 -25)"/></g>
+ <g transform="translate(1165 248)" fill="#e0c58c" fill-opacity=".25"><circle r="8"/><ellipse cy="-25" rx="13" ry="24"/><ellipse cy="25" rx="13" ry="24"/><ellipse cx="-25" rx="24" ry="13"/><ellipse cx="25" rx="24" ry="13"/></g>
+ <g transform="translate(1645 585)" fill="#e8c0c1" fill-opacity=".22"><circle r="10"/><ellipse cy="-30" rx="18" ry="30"/><ellipse cy="30" rx="18" ry="30"/><ellipse cx="-30" rx="30" ry="18"/><ellipse cx="30" rx="30" ry="18"/><ellipse cx="-22" cy="-22" rx="18" ry="27" transform="rotate(-45 -22 -22)"/><ellipse cx="22" cy="-22" rx="18" ry="27" transform="rotate(45 22 -22)"/></g>
+ <g transform="translate(1340 650)" fill="#a9b89a" fill-opacity=".20"><circle r="8"/><ellipse cy="-29" rx="13" ry="28"/><ellipse cy="29" rx="13" ry="28"/><ellipse cx="-29" rx="28" ry="13"/><ellipse cx="29" rx="28" ry="13"/></g>
+</g>
+<!-- 微小花瓣與花粉 -->
+<g fill="#ead8ba" opacity=".32"><ellipse cx="330" cy="230" rx="5" ry="12" transform="rotate(22 330 230)"/><ellipse cx="650" cy="380" rx="4" ry="10" transform="rotate(-26 650 380)"/><ellipse cx="920" cy="520" rx="5" ry="11" transform="rotate(48 920 520)"/><ellipse cx="1080" cy="180" rx="3" ry="8" transform="rotate(65 1080 180)"/><ellipse cx="480" cy="680" rx="4" ry="9" transform="rotate(-55 480 680)"/></g>
+<path d="M0 1030Q300 930 550 1015T1060 990T1800 980V1100H0Z" fill="#0b1511"/>
+</svg>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-Hant" class="content-pending" data-page-title-key="網站｜分頁標題">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17251e">
+  <meta name="description" content="" data-content-key="網站｜搜尋摘要" data-content-attribute="content">
+  <title></title>
+  <script>
+    // 同一個分頁工作階段只顯示一次開場；返回主頁時不重播主視覺。
+    try { if (sessionStorage.getItem('yuelingIntroEntered') === '1') document.documentElement.classList.add('intro-seen'); } catch (_) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/flower-atmosphere.css">
+  <link rel="stylesheet" href="css/intro.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/flower-menu.css">
+  <link rel="stylesheet" href="css/cursor.css">
+</head>
+<body data-page="home">
+  <div class="site-noise" aria-hidden="true"></div>
+  <div class="flower-atmosphere" aria-hidden="true">
+    <div class="flower-atmosphere__depth"></div>
+    <div class="flower-atmosphere__moonwash"></div>
+    <div class="flower-atmosphere__vines"></div>
+    <div class="flower-atmosphere__grain"></div>
+    <div class="ambient-petals" id="ambientPetals"></div>
+  </div>
+
+  <section class="intro" id="intro" aria-label="問花期" data-content-key="主視覺｜無障礙標籤" data-content-attribute="aria-label">
+    <div class="intro__art" aria-hidden="true"></div>
+    <div class="intro__vignette" aria-hidden="true"></div>
+    <div class="intro__content">
+      <p class="intro__eyebrow" data-content-key="主視覺｜英文眉標">THE TWELVE MONTH BLOOMS</p>
+      <h1 class="intro__title" data-content-key="主視覺｜主標題">月令</h1>
+      <p class="intro__subtitle" data-content-key="主視覺｜副標題">花開花落，歲歲年年</p>
+      <span class="intro__hint" data-content-key="主視覺｜進入提示">FOLLOW THE BLOOM TO ENTER</span>
+    </div>
+    <span class="intro__ornament intro__ornament--one" aria-hidden="true" data-content-key="介面裝飾｜花形符號">❀</span>
+    <span class="intro__ornament intro__ornament--two" aria-hidden="true" data-content-key="介面裝飾｜花形符號">❀</span>
+  </section>
+
+  <main class="experience" id="experience" aria-hidden="true">
+    <header class="site-header site-header--home">
+      <a class="site-header__brand" href="index.html" aria-label="月令首頁" data-content-key="頁首｜首頁連結替代文字" data-content-attribute="aria-label">
+        <span class="brand-mark" aria-hidden="true" data-content-key="介面裝飾｜花形符號">❀</span>
+        <span data-content-key="頁首｜品牌名稱">月令</span>
+      </a>
+      <div class="site-header__meta" data-content-parts="頁首｜英文標籤|頁首｜分隔符號|頁首｜中文標籤">THE FLORAL CALENDAR <span>／</span> 十二月令</div>
+    </header>
+
+    <section class="home-hero home-hero--hub" aria-labelledby="homeTitle">
+      <div class="home-hero__content">
+        <p class="home-hero__eyebrow" data-content-key="主頁入口｜英文眉標">THE TWELVE MONTH BLOOMS</p>
+        <h1 id="homeTitle" data-content-key="主頁入口｜標題">循著月令，展開探索</h1>
+        <p class="home-hero__subtitle" data-content-key="主頁入口｜副標題">花開花落，歲歲年年。</p>
+        <p class="home-hero__description" data-content-key="主頁入口｜引言">循著十二月令，走進花卉、故事與花精的世界。</p>
+      </div>
+
+      <nav class="flower-nav" aria-label="五瓣花朵主導覽" data-content-key="主頁入口｜花朵導覽無障礙名稱" data-content-attribute="aria-label">
+        <!-- 裝飾植株：花莖與葉片位於花瓣後方，營造完整花株輪廓。 -->
+        <svg class="flower-nav__plant" viewBox="0 0 460 560" role="presentation" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="plantStem" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#aab88a" stop-opacity=".78"/>
+              <stop offset=".55" stop-color="#738968" stop-opacity=".9"/>
+              <stop offset="1" stop-color="#465f4d" stop-opacity=".72"/>
+            </linearGradient>
+            <linearGradient id="plantLeaf" x1="0" y1="0" x2=".9" y2="1">
+              <stop offset="0" stop-color="#9eae7e" stop-opacity=".76"/>
+              <stop offset=".48" stop-color="#566f55" stop-opacity=".86"/>
+              <stop offset="1" stop-color="#273e35" stop-opacity=".94"/>
+            </linearGradient>
+            <linearGradient id="plantLeafLight" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#c1bd8d" stop-opacity=".62"/>
+              <stop offset="1" stop-color="#4b6850" stop-opacity=".12"/>
+            </linearGradient>
+          </defs>
+          <g class="flower-nav__foliage">
+            <path class="flower-nav__stem" d="M230 228 C218 290 238 340 226 392 C214 447 236 490 226 552"/>
+            <path class="flower-nav__branch" d="M226 390 C211 373 194 359 174 351 M229 463 C249 447 270 438 292 434"/>
+            <path class="flower-nav__leaf" d="M176 352 C150 309 106 292 69 303 C82 346 123 377 176 352Z"/>
+            <path class="flower-nav__leaf-vein" d="M176 352 C137 336 106 320 76 307"/>
+            <path class="flower-nav__leaf" d="M230 414 C267 373 315 360 354 375 C335 416 286 440 230 414Z"/>
+            <path class="flower-nav__leaf-vein" d="M230 414 C274 399 313 384 347 378"/>
+            <path class="flower-nav__leaf" d="M228 476 C192 440 146 433 111 450 C139 490 184 506 228 476Z"/>
+            <path class="flower-nav__leaf-vein" d="M228 476 C184 463 151 454 118 452"/>
+            <path class="flower-nav__leaf flower-nav__leaf--small" d="M228 335 C249 305 279 291 309 298 C294 329 264 346 228 335Z"/>
+            <path class="flower-nav__leaf-vein" d="M228 335 C256 320 282 307 303 301"/>
+          </g>
+        </svg>
+
+        <a class="flower-nav__petal" href="characters.html" style="--angle:0deg" aria-label="角色介紹" data-content-key="花朵導覽｜角色介紹" data-content-attribute="aria-label">
+          <span class="flower-nav__petal-copy"><strong data-content-key="花朵導覽｜角色介紹">角色介紹</strong><small data-content-key="花朵導覽｜角色介紹英文">CHARACTERS</small></span>
+        </a>
+        <a class="flower-nav__petal" href="art.html" style="--angle:72deg" aria-label="美術圖鑑賞" data-content-key="花朵導覽｜美術圖鑑賞" data-content-attribute="aria-label">
+          <span class="flower-nav__petal-copy"><strong data-content-key="花朵導覽｜美術圖鑑賞">美術圖鑑賞</strong><small data-content-key="花朵導覽｜美術圖鑑賞英文">ART GALLERY</small></span>
+        </a>
+        <a class="flower-nav__petal" href="world.html" style="--angle:144deg" aria-label="劇情主題" data-content-key="花朵導覽｜劇情主題" data-content-attribute="aria-label">
+          <span class="flower-nav__petal-copy"><strong data-content-key="花朵導覽｜劇情主題">劇情主題</strong><small data-content-key="花朵導覽｜劇情主題英文">STORY & THEME</small></span>
+        </a>
+        <a class="flower-nav__petal" href="gameplay.html" style="--angle:216deg" aria-label="遊戲玩法" data-content-key="花朵導覽｜遊戲玩法" data-content-attribute="aria-label">
+          <span class="flower-nav__petal-copy"><strong data-content-key="花朵導覽｜遊戲玩法">遊戲玩法</strong><small data-content-key="花朵導覽｜遊戲玩法英文">GAMEPLAY</small></span>
+        </a>
+        <a class="flower-nav__petal" href="links.html" style="--angle:288deg" aria-label="各式連結" data-content-key="花朵導覽｜各式連結" data-content-attribute="aria-label">
+          <span class="flower-nav__petal-copy"><strong data-content-key="花朵導覽｜各式連結">各式連結</strong><small data-content-key="花朵導覽｜各式連結英文">LINKS</small></span>
+        </a>
+        <span class="flower-nav__core" aria-hidden="true"><i></i></span>
+        <div class="flower-nav__info" aria-hidden="true">
+          <strong class="flower-nav__info-title"></strong>
+          <small class="flower-nav__info-subtitle"></small>
+        </div>
+      </nav>
+    </section>
+  </main>
+
+  <div class="cursor-layer" id="cursorLayer" aria-hidden="true"></div>
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>
