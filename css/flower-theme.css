@@ -1,0 +1,25 @@
+/* 最終主題覆寫：這份樣式放在所有功能樣式之後，確保月令花精視覺優先。 */
+:root { --bg: #111b16; --bg-soft: #1c2a20; --ink: #eee6d5; --muted: #b7b49f; --gold: #cdb486; --garden-ink: #0d1712; }
+body { color: var(--ink); background: radial-gradient(ellipse at 50% 6%, rgba(109,125,82,.18), transparent 42%), radial-gradient(ellipse at 86% 58%, rgba(129,89,76,.12), transparent 34%), radial-gradient(ellipse at 8% 78%, rgba(73,103,75,.16), transparent 35%), linear-gradient(180deg,#1b2a20 0%,#142119 52%,#0c1510 100%); }
+.intro { background: #17251e; }
+.intro__art { filter: saturate(.9) brightness(.76); }
+.site-header { border-bottom-color: rgba(210,190,151,.16); }
+.stage-glow { background: radial-gradient(ellipse, rgba(191,158,127,.16), rgba(111,131,87,.08) 43%, transparent 72%); }
+.stage-caption { color: rgba(219,205,174,.40); }
+.stage-index small { display: block; margin-left: 1px; color: rgba(225,211,180,.72); font-family: var(--serif); font-size: 13px; letter-spacing: .16em; white-space: nowrap; }
+.character-art-halo { background: radial-gradient(circle, rgba(194,165,134,.16), rgba(108,126,86,.06) 48%, transparent 72%); }
+.character-art-wrap::after { content: ''; position: absolute; z-index: 0; top: 6%; left: 50%; width: min(58%,300px); aspect-ratio: 1; transform: translateX(-50%); background-image: var(--flower-mark-image); background-position: center; background-size: contain; background-repeat: no-repeat; opacity: .26; filter: saturate(.8); pointer-events: none; }
+.character-flower-line { margin: 10px 0 0; color: var(--character-accent, var(--gold)); font-family: var(--serif); font-size: 17px; letter-spacing: .22em; }
+.character-copy__eyebrow { color: var(--character-accent, var(--gold)); }
+.character-art-index { color: var(--character-accent, #d5b88d); font-family: var(--serif); letter-spacing: .18em; }
+.character-divider i { font-style: normal; color: var(--character-accent, var(--gold)); }
+.character-divider i::before { content: var(--flower-symbol, '❀'); }
+.intro__eyebrow { color: rgba(226,211,177,.72); }
+.intro__title { color: #f0e6d1; text-shadow: 0 0 36px rgba(213,185,137,.22); }
+.intro__ornament { border: 0; transform: none; color: rgba(220,190,147,.68); font-family: var(--serif); font-size: 23px; }
+.site-footer span:nth-child(2), .brand-mark { color: var(--gold); }
+@supports not (background: color-mix(in srgb, red, transparent)) {
+  .character-card__flower-name { color: #ead8bd; }
+  .character-card.is-selected .character-card__face { border-color: #d8bf91; box-shadow: 0 24px 80px rgba(0,0,0,.62), 0 0 36px rgba(210,170,140,.12); }
+}
+@media (max-width: 760px) { .stage-index small { font-size: 11px; } .character-flower-line { font-size: 15px; } }

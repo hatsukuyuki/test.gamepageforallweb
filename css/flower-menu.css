@@ -1,0 +1,269 @@
+/* 五瓣花株導覽：平時保持完整植株的花形，指向花瓣時才顯示對應名稱。 */
+.flower-nav {
+  --flower-head-y: 28%;
+  --petal-distance: 72px;
+  position: relative;
+  width: min(100%, 460px);
+  height: 500px;
+  justify-self: center;
+  display: block;
+  isolation: isolate;
+  filter: drop-shadow(0 22px 42px rgba(0,0,0,.24));
+}
+
+/* 花莖與葉片：用細線條及低飽和葉色呈現一株完整的植物。 */
+.flower-nav__plant {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: .9;
+}
+.flower-nav__stem,
+.flower-nav__branch {
+  fill: none;
+  stroke: url(#plantStem);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.flower-nav__stem { stroke-width: 3.2; }
+.flower-nav__branch { stroke-width: 2.25; opacity: .76; }
+.flower-nav__leaf {
+  fill: url(#plantLeaf);
+  stroke: rgba(185,190,139,.48);
+  stroke-width: 1.15;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,.18));
+}
+.flower-nav__leaf--small { fill: url(#plantLeafLight); }
+.flower-nav__leaf-vein {
+  fill: none;
+  stroke: rgba(210,207,159,.42);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+
+/* 花瓣本身形成花冠；不在預設狀態顯示標籤文字。 */
+.flower-nav__petal {
+  position: absolute;
+  left: 50%;
+  top: var(--flower-head-y);
+  z-index: 3;
+  width: clamp(92px, 8.8vw, 110px);
+  height: clamp(122px, 11.6vw, 140px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(248,237,218,.96);
+  text-decoration: none;
+  text-align: center;
+  border: 1px solid rgba(248,226,204,.56);
+  border-radius: 50% 50% 46% 46% / 68% 68% 32% 32%;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(255,247,227,.82), transparent 42%),
+    linear-gradient(160deg, rgba(236,211,190,.96) 0%, rgba(204,160,151,.96) 50%, rgba(126,91,84,.98) 100%);
+  box-shadow:
+    inset 0 2px 13px rgba(255,248,222,.30),
+    inset 0 -13px 25px rgba(82,49,47,.20),
+    0 7px 20px rgba(0,0,0,.22);
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(var(--petal-distance) * -1));
+  transform-origin: center;
+  transition:
+    transform .38s cubic-bezier(.2,.75,.18,1),
+    filter .38s ease,
+    box-shadow .38s ease,
+    border-color .38s ease;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+/* 花瓣中央的細脈與表面柔光，平時低調可見。 */
+.flower-nav__petal::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 13%;
+  width: 1px;
+  height: 75%;
+  background: linear-gradient(to bottom, transparent, rgba(255,247,226,.58) 22%, rgba(255,239,215,.25) 76%, transparent);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.flower-nav__petal::after {
+  content: "";
+  position: absolute;
+  inset: 8% 12% 18%;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,238,.20), transparent 52%);
+  opacity: .56;
+  pointer-events: none;
+}
+
+/* 導覽文字只供輔助技術及互動提示讀取，不直接印在花瓣上。 */
+.flower-nav__petal-copy {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+  border: 0;
+}
+
+.flower-nav__petal:hover,
+.flower-nav__petal:focus-visible,
+.flower-nav__petal.is-hovered {
+  z-index: 7;
+  border-color: rgba(255,239,204,.96);
+  filter: brightness(1.13) saturate(1.08);
+  box-shadow:
+    inset 0 2px 17px rgba(255,250,226,.48),
+    inset 0 -12px 24px rgba(82,49,47,.15),
+    0 10px 26px rgba(0,0,0,.30),
+    0 0 24px rgba(236,204,164,.38),
+    0 0 48px rgba(220,177,139,.18);
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(var(--petal-distance) * -1)) scale(1.09);
+  animation: flower-petal-glow 1.7s ease-in-out infinite alternate;
+}
+.flower-nav:has(.flower-nav__petal:hover) .flower-nav__petal:not(:hover),
+.flower-nav.has-active-petal .flower-nav__petal:not(.is-hovered) {
+  filter: brightness(.84) saturate(.86);
+}
+.flower-nav__petal:focus-visible { outline: 2px solid #f1dfb8; outline-offset: 5px; }
+@keyframes flower-petal-glow {
+  from { box-shadow: inset 0 2px 17px rgba(255,250,226,.38), 0 10px 24px rgba(0,0,0,.28), 0 0 17px rgba(236,204,164,.24); }
+  to { box-shadow: inset 0 2px 20px rgba(255,250,226,.58), 0 10px 28px rgba(0,0,0,.30), 0 0 30px rgba(236,204,164,.42); }
+}
+
+/* 花蕊：只保留小型金色花心，不放常駐文字，讓整體一眼看起來是花。 */
+.flower-nav__core {
+  position: absolute;
+  left: 50%;
+  top: var(--flower-head-y);
+  z-index: 8;
+  width: 36px;
+  height: 36px;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(246,220,164,.72);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #f5d99a 0 15%, #c89b59 18% 28%, transparent 31%),
+    radial-gradient(circle, rgba(79,59,39,.98), rgba(43,43,31,.96) 72%);
+  box-shadow: 0 0 0 5px rgba(23,33,27,.22), 0 0 18px rgba(224,187,119,.28), inset 0 0 9px rgba(255,231,178,.22);
+  pointer-events: none;
+}
+.flower-nav__core::before,
+.flower-nav__core::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #e7c780;
+  box-shadow: 0 -9px 0 -1px #e7c780, 8px -4px 0 -1px #e7c780, 8px 5px 0 -1px #e7c780, -8px 5px 0 -1px #e7c780, -8px -4px 0 -1px #e7c780;
+  transform: translate(-50%, -50%);
+}
+.flower-nav__core::after { width: 2px; height: 2px; background: #fff0c7; box-shadow: none; }
+
+/* 滑鼠或鍵盤聚焦時，才在花株旁顯示目前花瓣的對應分頁名稱。 */
+.flower-nav__info {
+  position: absolute;
+  z-index: 12;
+  top: 0;
+  left: 0;
+  min-width: 148px;
+  max-width: 180px;
+  padding: 11px 15px 12px;
+  border: 1px solid rgba(218,197,153,.40);
+  border-radius: 2px 14px 2px 14px;
+  background: linear-gradient(135deg, rgba(24,39,32,.96), rgba(11,22,22,.96));
+  box-shadow: 0 10px 28px rgba(0,0,0,.28), inset 0 0 16px rgba(208,184,136,.07);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(5px) scale(.97);
+  transition: opacity .22s ease, transform .22s ease, visibility .22s ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.flower-nav__info.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+.flower-nav__info-title {
+  display: block;
+  color: #f0e5ca;
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: .13em;
+  line-height: 1.5;
+}
+.flower-nav__info-subtitle {
+  display: block;
+  margin-top: 3px;
+  color: rgba(220,199,157,.66);
+  font-family: var(--sans);
+  font-size: 8px;
+  letter-spacing: .18em;
+  line-height: 1.4;
+}
+
+@media (max-width: 1080px) and (min-width: 821px) {
+  .flower-nav { width: min(100%, 390px); height: 460px; --petal-distance: 64px; --flower-head-y: 27%; }
+  .flower-nav__petal { width: 94px; height: 122px; }
+  .flower-nav__core { width: 32px; height: 32px; }
+}
+@media (max-width: 820px) {
+  .flower-nav {
+    width: min(100%, 390px);
+    height: clamp(350px, 105vw, 430px);
+    --flower-head-y: 25%;
+    --petal-distance: clamp(50px, 14vw, 58px);
+    margin-top: 0;
+  }
+  .flower-nav__petal { width: clamp(84px, 24vw, 102px); height: clamp(108px, 31vw, 128px); }
+  .flower-nav__core { width: 30px; height: 30px; }
+  .flower-nav__info { min-width: 132px; max-width: 156px; padding: 9px 12px 10px; }
+  .flower-nav__info-title { font-size: 14px; }
+  .flower-nav__info-subtitle { font-size: 7px; }
+}
+@media (max-width: 370px) {
+  .flower-nav { width: min(100%, 340px); height: 350px; --flower-head-y: 24%; --petal-distance: 44px; }
+  .flower-nav__petal { width: 80px; height: 104px; }
+  .flower-nav__core { width: 26px; height: 26px; }
+}
+@media (max-height: 700px) and (min-width: 821px) {
+  .flower-nav { height: min(500px, calc(100dvh - 150px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flower-nav__petal, .flower-nav__info { transition: none; animation: none !important; }
+}
+
+/* 短螢幕手機：收緊內容與花株高度，避免首頁出現多餘上下捲動。 */
+@media (max-width: 820px) and (max-height: 700px) {
+  .site-header--home { min-height: 58px; }
+  .home-hero--hub {
+    min-height: calc(100svh - 58px);
+    min-height: calc(100dvh - 58px);
+    padding: 12px 14px;
+    gap: 0;
+    align-content: space-between;
+  }
+  .home-hero--hub .home-hero__eyebrow { margin-bottom: 7px; }
+  .home-hero--hub h1 { font-size: clamp(24px, 7.2vw, 30px); line-height: 1.32; }
+  .home-hero--hub .home-hero__subtitle { margin-top: 7px; font-size: 13px; }
+  .home-hero--hub .home-hero__description { margin-top: 6px; font-size: 10px; line-height: 1.6; }
+  .flower-nav { width: min(100%, 300px); height: clamp(250px, 52vw, 286px); --flower-head-y: 24%; --petal-distance: 40px; }
+  .flower-nav__petal { width: 76px; height: 98px; }
+  .flower-nav__core { width: 24px; height: 24px; }
+}

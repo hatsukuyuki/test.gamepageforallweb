@@ -1,0 +1,21 @@
+/* 桌面游標花瓣尾跡，僅在精準滑鼠指標顯示。 */
+.cursor-layer { position: fixed; inset: 0; z-index: 120; overflow: hidden; pointer-events: none; contain: strict; }
+.cursor-petal {
+  position: absolute; width: var(--petal-size, 12px); height: calc(var(--petal-size, 12px) * 1.55);
+  border-radius: 78% 12% 78% 12%;
+  background: linear-gradient(145deg, rgba(255,247,227,.98) 0%, var(--petal-color, #e8c4bf) 58%, rgba(155,111,96,.72) 100%);
+  box-shadow: 0 0 4px rgba(244,220,194,.38), 0 2px 9px rgba(0,0,0,.18);
+  transform: translate(-50%,-50%) rotate(var(--petal-rotate, 20deg));
+  opacity: .96; animation: cursor-petal-drift var(--petal-life, 1.3s) cubic-bezier(.14,.66,.25,1) forwards;
+  will-change: transform, opacity;
+}
+.cursor-petal::after { content: ''; position: absolute; left: 49%; top: 14%; width: 1px; height: 68%; background: rgba(255,248,226,.46); transform: rotate(-18deg); }
+.cursor-petal--blossom { width: calc(var(--petal-size, 12px) * 1.15); height: calc(var(--petal-size, 12px) * 1.15); border-radius: 50%; background: radial-gradient(circle, #d7b477 0 13%, transparent 16%), radial-gradient(ellipse at 50% 18%, var(--petal-color) 0 30%, transparent 33%), radial-gradient(ellipse at 82% 50%, var(--petal-color) 0 30%, transparent 33%), radial-gradient(ellipse at 50% 82%, var(--petal-color) 0 30%, transparent 33%), radial-gradient(ellipse at 18% 50%, var(--petal-color) 0 30%, transparent 33%); box-shadow: 0 0 8px rgba(235,208,174,.3); }
+.cursor-petal--blossom::after { display: none; }
+@keyframes cursor-petal-drift {
+  0% { opacity: .98; transform: translate(-50%,-50%) rotate(var(--petal-rotate, 20deg)) scale(.65); }
+  32% { opacity: .92; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--petal-drift, 20px)), calc(-50% - var(--petal-rise, 28px))) rotate(calc(var(--petal-rotate, 20deg) + 220deg)) scale(.25); }
+}
+@media (hover: none), (pointer: coarse) { .cursor-layer { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cursor-petal { animation-duration: .3s !important; } }

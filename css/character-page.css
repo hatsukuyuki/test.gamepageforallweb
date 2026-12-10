@@ -1,0 +1,57 @@
+/* V0.2：移除頁首中央的多餘眉標與 160px 預留高度，讓圖鑑內容直接從導覽列下方展開。 */
+/* 返回主頁固定在導覽列下方，不參與文件流、不推動角色圖鑑主體。 */
+.character-page-back {
+  position: fixed;
+  top: calc(88px + 12px + env(safe-area-inset-top, 0px));
+  left: var(--page-pad);
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 36px;
+  padding: 8px 14px;
+  border: 1px solid rgba(205,180,134,.30);
+  border-radius: 999px;
+  color: rgba(230,224,208,.72);
+  background: rgba(12,20,15,.58);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-family: var(--serif);
+  font-size: 12px;
+  letter-spacing: .08em;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color .22s ease, border-color .22s ease, background .22s ease;
+}
+.character-page-back__arrow {
+  color: var(--gold);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1;
+  transition: transform .22s ease;
+}
+.character-page-back:hover {
+  color: #f0e6d1;
+  border-color: rgba(205,180,134,.72);
+  background: rgba(25,35,26,.82);
+}
+.character-page-back:hover .character-page-back__arrow {
+  transform: translateX(-3px);
+}
+.character-page-back:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .character-page-heading {
+    min-height: 122px;
+    padding: 34px var(--page-pad) 0;
+  }
+  .character-page-back {
+    top: calc(88px + 10px + env(safe-area-inset-top, 0px));
+    min-height: 34px;
+    padding: 7px 12px;
+    font-size: 11px;
+  }
+}
