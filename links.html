@@ -6,6 +6,17 @@
   <meta name="theme-color" content="#17251e">
   <meta name="description" content="" data-content-key="網站｜各式連結搜尋摘要" data-content-attribute="content">
   <title></title>
+  <script>
+    // 在分頁按 F5 重新整理時，清除開場紀錄並導回主頁重播開場動畫。
+    try {
+      const navEntry = performance.getEntriesByType?.('navigation')?.[0];
+      const isReload = navEntry ? navEntry.type === 'reload' : performance.navigation?.type === 1;
+      if (isReload) {
+        sessionStorage.removeItem('yuelingIntroEntered');
+        window.location.replace('index.html');
+      }
+    } catch (_) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">

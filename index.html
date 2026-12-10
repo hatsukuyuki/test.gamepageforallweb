@@ -7,8 +7,16 @@
   <meta name="description" content="" data-content-key="網站｜搜尋摘要" data-content-attribute="content">
   <title></title>
   <script>
-    // 同一個分頁工作階段只顯示一次開場；返回主頁時不重播主視覺。
-    try { if (sessionStorage.getItem('yuelingIntroEntered') === '1') document.documentElement.classList.add('intro-seen'); } catch (_) {}
+    // 按 F5 重新整理時清除開場紀錄並重播主視覺；由分頁正常返回主頁時維持跳過開場。
+    try {
+      const navEntry = performance.getEntriesByType?.('navigation')?.[0];
+      const isReload = navEntry ? navEntry.type === 'reload' : performance.navigation?.type === 1;
+      if (isReload) {
+        sessionStorage.removeItem('yuelingIntroEntered');
+      } else if (sessionStorage.getItem('yuelingIntroEntered') === '1') {
+        document.documentElement.classList.add('intro-seen');
+      }
+    } catch (_) {}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
