@@ -6,15 +6,14 @@ body[data-page="world"] {
   --world-subtle: rgba(243, 237, 226, 0.5);
   --world-surface: rgba(19, 34, 28, 0.58);
   --world-surface-strong: rgba(24, 42, 34, 0.78);
-  --world-accent: #e3b6b3;
 }
 
 body[data-page="world"] .world-main {
   position: relative;
   z-index: 2;
-  width: min(1120px, calc(100% - 48px));
+  width: min(1080px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 56px 0 96px;
+  padding: 0 0 96px;
 }
 
 body[data-page="world"] .world-eyebrow {
@@ -27,16 +26,18 @@ body[data-page="world"] .world-eyebrow {
   color: var(--world-gold);
 }
 
-/* 開篇序幕 */
+/* 1. 開篇序幕：佔滿第一屏高度，使下方分界線與內容在滾動後才進入視野 */
 body[data-page="world"] .world-hero {
   position: relative;
-  min-height: min(74vh, 660px);
+  min-height: calc(100vh - 88px);
+  min-height: calc(100svh - 88px);
+  min-height: calc(100dvh - 88px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 48px 16px 64px;
+  padding: 40px 16px 56px;
 }
 
 body[data-page="world"] .world-hero__orbit {
@@ -107,38 +108,9 @@ body[data-page="world"] .world-hero__epigraph {
   color: rgba(233, 212, 184, 0.88);
 }
 
-body[data-page="world"] .world-hero__scroll {
-  margin-top: 44px;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  font-family: 'Manrope', sans-serif;
-  font-size: 0.72rem;
-  letter-spacing: 0.24em;
-  color: var(--world-subtle);
-  transition: color 0.3s ease;
-}
-
-body[data-page="world"] .world-hero__scroll i {
-  width: 1px;
-  height: 40px;
-  background: linear-gradient(180deg, rgba(212, 194, 140, 0.65), transparent);
-  transition: transform 0.35s ease;
-}
-
-body[data-page="world"] .world-hero__scroll:hover {
-  color: var(--world-gold);
-}
-
-body[data-page="world"] .world-hero__scroll:hover i {
-  transform: translateY(6px);
-}
-
 /* 區塊通用結構與滾動進場 */
 body[data-page="world"] .world-section {
-  padding: 72px 0;
+  padding: 84px 0;
   border-top: 1px solid rgba(212, 194, 140, 0.14);
 }
 
@@ -178,16 +150,20 @@ body[data-page="world"] .world-section__intro {
   color: var(--world-muted);
 }
 
-/* 2. 世界觀與月令卷宗 */
+/* 2. 世界觀敘述（單欄置中） */
 body[data-page="world"] .world-lore {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.9fr);
-  gap: 52px;
-  align-items: start;
+  display: flex;
+  justify-content: center;
+}
+
+body[data-page="world"] .world-lore__narrative {
+  width: min(740px, 100%);
+  margin: 0 auto;
+  text-align: center;
 }
 
 body[data-page="world"] .world-lore__lead {
-  margin: 18px 0 24px;
+  margin: 22px 0 28px;
   font-family: 'Noto Serif TC', serif;
   font-size: 1.1rem;
   line-height: 1.95;
@@ -196,297 +172,43 @@ body[data-page="world"] .world-lore__lead {
 }
 
 body[data-page="world"] .world-body {
-  margin: 0 0 18px;
+  margin: 0 0 20px;
   font-family: 'Noto Serif TC', serif;
   font-size: 0.98rem;
-  line-height: 2;
+  line-height: 2.05;
   letter-spacing: 0.05em;
   color: var(--world-muted);
 }
 
-body[data-page="world"] .world-dossier {
-  padding: 32px 28px;
-  border-radius: 16px;
-  border: 1px solid var(--world-gold-soft);
-  background: linear-gradient(160deg, var(--world-surface-strong), var(--world-surface));
-  backdrop-filter: blur(10px);
-  box-shadow: 0 18px 42px rgba(5, 12, 9, 0.34);
+body[data-page="world"] .world-body:last-child {
+  margin-bottom: 0;
 }
 
-body[data-page="world"] .world-dossier__eyebrow {
-  margin: 0 0 10px;
-  font-family: 'Manrope', sans-serif;
-  font-size: 0.7rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--world-gold);
-}
-
-body[data-page="world"] .world-dossier__title {
-  margin: 0;
-  font-family: 'Noto Serif TC', serif;
-  font-size: 1.35rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  color: var(--world-ink);
-}
-
-body[data-page="world"] .world-dossier__desc {
-  margin: 12px 0 24px;
-  font-family: 'Noto Serif TC', serif;
-  font-size: 0.92rem;
-  line-height: 1.85;
-  color: var(--world-muted);
-}
-
-body[data-page="world"] .world-keywords {
-  margin: 0;
-  display: grid;
-  gap: 16px;
-}
-
-body[data-page="world"] .world-keyword {
-  padding-top: 14px;
-  border-top: 1px solid rgba(212, 194, 140, 0.16);
-}
-
-body[data-page="world"] .world-keyword dt {
-  margin: 0 0 4px;
-  font-family: 'Noto Serif TC', serif;
-  font-size: 0.96rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: var(--world-gold);
-}
-
-body[data-page="world"] .world-keyword dd {
-  margin: 0;
-  font-family: 'Noto Serif TC', serif;
-  font-size: 0.88rem;
-  line-height: 1.75;
-  color: var(--world-muted);
-}
-
-/* 3. 核心劇情主題 */
-body[data-page="world"] .theme-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
-
-body[data-page="world"] .theme-card {
-  position: relative;
-  padding: 32px 26px 34px;
-  border-radius: 16px;
-  border: 1px solid rgba(212, 194, 140, 0.2);
-  background: var(--world-surface);
-  backdrop-filter: blur(8px);
-  transition: transform 0.35s ease, border-color 0.35s ease, background-color 0.35s ease;
-}
-
-body[data-page="world"] .theme-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(212, 194, 140, 0.48);
-  background: var(--world-surface-strong);
-}
-
-body[data-page="world"] .theme-card__index {
-  display: inline-block;
-  margin-bottom: 16px;
-  font-family: 'Manrope', sans-serif;
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
-  color: var(--world-gold);
-}
-
-body[data-page="world"] .theme-card__title {
-  margin: 0 0 14px;
-  font-family: 'Noto Serif TC', serif;
-  font-size: 1.25rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  color: var(--world-ink);
-}
-
-body[data-page="world"] .theme-card__body {
-  margin: 0;
-  font-family: 'Noto Serif TC', serif;
-  font-size: 0.93rem;
-  line-height: 1.95;
-  letter-spacing: 0.04em;
-  color: var(--world-muted);
-}
-
-/* 4. 四季花信互動軸 */
-body[data-page="world"] .season-tabs {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 28px;
-}
-
-body[data-page="world"] .season-tab {
-  appearance: none;
-  cursor: pointer;
-  padding: 16px 18px;
-  border-radius: 14px;
-  border: 1px solid rgba(212, 194, 140, 0.2);
-  background: rgba(17, 30, 24, 0.5);
-  color: var(--world-muted);
-  text-align: left;
-  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
-}
-
-body[data-page="world"] .season-tab:hover {
-  border-color: rgba(212, 194, 140, 0.45);
-  color: var(--world-ink);
-}
-
-body[data-page="world"] .season-tab[aria-selected="true"] {
-  border-color: var(--world-gold);
-  background: linear-gradient(150deg, rgba(212, 194, 140, 0.16), rgba(24, 42, 34, 0.82));
-  color: var(--world-ink);
-  transform: translateY(-2px);
-}
-
-body[data-page="world"] .season-tab__name {
-  display: block;
-  font-family: 'Noto Serif TC', serif;
-  font-size: 1.15rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-}
-
-body[data-page="world"] .season-tab__months {
-  display: block;
-  margin-top: 4px;
-  font-family: 'Noto Serif TC', serif;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  color: var(--world-gold);
-}
-
-body[data-page="world"] .season-panel {
-  padding: 36px 32px;
-  border-radius: 18px;
-  border: 1px solid var(--world-gold-soft);
-  background: linear-gradient(165deg, rgba(23, 39, 32, 0.76), rgba(15, 27, 22, 0.64));
-  backdrop-filter: blur(10px);
-}
-
-body[data-page="world"] .season-panel__en {
-  margin: 0 0 8px;
-  font-family: 'Manrope', sans-serif;
-  font-size: 0.72rem;
-  letter-spacing: 0.26em;
-  color: var(--world-gold);
-}
-
-body[data-page="world"] .season-panel__title {
-  margin: 0;
-  font-family: 'Noto Serif TC', serif;
-  font-size: 1.45rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  color: var(--world-ink);
-}
-
-body[data-page="world"] .season-panel__desc {
-  margin: 12px 0 30px;
-  max-width: 46em;
-  font-family: 'Noto Serif TC', serif;
-  font-size: 0.96rem;
-  line-height: 1.9;
-  color: var(--world-muted);
-}
-
-body[data-page="world"] .season-flowers {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-}
-
-body[data-page="world"] .season-flower {
-  display: flex;
-  flex-direction: column;
-  padding: 22px 20px;
-  border-radius: 14px;
-  border: 1px solid rgba(212, 194, 140, 0.16);
-  background: rgba(13, 24, 20, 0.54);
-  text-decoration: none;
-  color: inherit;
-  transition: border-color 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
-}
-
-body[data-page="world"] .season-flower:hover {
-  transform: translateY(-3px);
-  border-color: rgba(212, 194, 140, 0.45);
-  background: rgba(20, 36, 29, 0.72);
-}
-
-body[data-page="world"] .season-flower__meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px;
-  font-family: 'Noto Serif TC', serif;
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
-  color: var(--world-gold);
-}
-
-body[data-page="world"] .season-flower__name {
-  margin: 12px 0 4px;
-  font-family: 'Noto Serif TC', serif;
-  font-size: 1.25rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  color: var(--world-ink);
-}
-
-body[data-page="world"] .season-flower__sub {
-  margin: 0 0 14px;
-  font-family: 'Noto Serif TC', serif;
-  font-size: 0.84rem;
-  letter-spacing: 0.1em;
-  color: var(--world-accent);
-}
-
-body[data-page="world"] .season-flower__quote {
-  margin: 0 0 18px;
-  flex: 1;
-  font-family: 'Noto Serif TC', serif;
-  font-size: 0.88rem;
-  line-height: 1.85;
-  color: var(--world-muted);
-}
-
-body[data-page="world"] .season-flower__link {
-  font-family: 'Noto Serif TC', serif;
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
-  color: var(--world-gold);
-  opacity: 0.84;
-}
-
-/* 5. 故事脈絡篇章 */
+/* 3. 故事脈絡篇章（主要資訊與文字區塊） */
 body[data-page="world"] .chapter-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 20px;
+  gap: 22px;
 }
 
 body[data-page="world"] .chapter-item {
   display: grid;
-  grid-template-columns: 140px minmax(0, 1fr);
+  grid-template-columns: 148px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
-  padding: 28px 30px;
+  padding: 32px 34px;
   border-radius: 16px;
-  border: 1px solid rgba(212, 194, 140, 0.16);
+  border: 1px solid rgba(212, 194, 140, 0.18);
   background: var(--world-surface);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+body[data-page="world"] .chapter-item:hover {
+  border-color: rgba(212, 194, 140, 0.38);
+  background: var(--world-surface-strong);
 }
 
 body[data-page="world"] .chapter-item__num {
@@ -498,9 +220,9 @@ body[data-page="world"] .chapter-item__num {
 }
 
 body[data-page="world"] .chapter-item__body h3 {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   font-family: 'Noto Serif TC', serif;
-  font-size: 1.2rem;
+  font-size: 1.24rem;
   font-weight: 500;
   letter-spacing: 0.12em;
   color: var(--world-ink);
@@ -509,12 +231,13 @@ body[data-page="world"] .chapter-item__body h3 {
 body[data-page="world"] .chapter-item__body p {
   margin: 0;
   font-family: 'Noto Serif TC', serif;
-  font-size: 0.95rem;
-  line-height: 1.95;
+  font-size: 0.96rem;
+  line-height: 2;
+  letter-spacing: 0.04em;
   color: var(--world-muted);
 }
 
-/* 6. 延伸閱讀 CTA */
+/* 4. 延伸閱讀 CTA */
 body[data-page="world"] .world-cta__card {
   padding: 56px 32px;
   border-radius: 20px;
@@ -600,36 +323,28 @@ body[data-page="world"] .world-footer {
 }
 
 /* 響應式 */
-@media (max-width: 960px) {
-  body[data-page="world"] .world-lore,
-  body[data-page="world"] .theme-grid,
-  body[data-page="world"] .season-flowers {
-    grid-template-columns: 1fr;
-  }
-
-  body[data-page="world"] .season-tabs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 900px) {
+  body[data-page="world"] .world-hero {
+    min-height: calc(100vh - 112px);
+    min-height: calc(100svh - 112px);
+    min-height: calc(100dvh - 112px);
   }
 }
 
 @media (max-width: 640px) {
   body[data-page="world"] .world-main {
     width: calc(100% - 32px);
-    padding: 32px 0 72px;
+    padding: 0 0 72px;
   }
 
   body[data-page="world"] .world-section {
-    padding: 52px 0;
-  }
-
-  body[data-page="world"] .season-panel {
-    padding: 24px 20px;
+    padding: 56px 0;
   }
 
   body[data-page="world"] .chapter-item {
     grid-template-columns: 1fr;
     gap: 10px;
-    padding: 22px 20px;
+    padding: 24px 20px;
   }
 
   body[data-page="world"] .world-footer {

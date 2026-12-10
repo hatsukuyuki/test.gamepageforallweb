@@ -43,7 +43,7 @@
     </header>
 
     <div class="world-main">
-      <!-- 1. 開篇序幕 -->
+      <!-- 1. 開篇序幕（佔滿首屏，滾動後才出現下方分界與內容） -->
       <section class="world-hero" aria-labelledby="worldHeroTitle">
         <div class="world-hero__orbit" aria-hidden="true"></div>
         <p class="world-eyebrow" data-content-key="世界觀頁｜英文眉標"></p>
@@ -55,13 +55,9 @@
           <span></span>
         </div>
         <blockquote class="world-hero__epigraph" data-content-key="劇情主題｜開篇題詞"></blockquote>
-        <a class="world-hero__scroll" href="#worldLore">
-          <span data-content-key="劇情主題｜向下探索提示"></span>
-          <i aria-hidden="true"></i>
-        </a>
       </section>
 
-      <!-- 2. 世界觀與月令卷宗 -->
+      <!-- 2. 世界觀敘述（單欄置中） -->
       <section class="world-section world-lore" id="worldLore" aria-labelledby="worldLoreTitle" data-reveal>
         <div class="world-lore__narrative">
           <p class="world-eyebrow" data-content-key="世界觀｜英文眉標"></p>
@@ -71,77 +67,10 @@
           <p class="world-body" data-content-key="世界觀｜段落二"></p>
           <p class="world-body" data-content-key="劇情主題｜世界觀段落三"></p>
         </div>
-
-        <aside class="world-dossier">
-          <p class="world-dossier__eyebrow" data-content-key="劇情主題｜卷宗眉標"></p>
-          <h3 class="world-dossier__title" data-content-key="世界觀｜側欄標題"></h3>
-          <p class="world-dossier__desc" data-content-key="世界觀｜側欄說明"></p>
-          <dl class="world-keywords">
-            <div class="world-keyword">
-              <dt data-content-key="劇情主題｜關鍵詞01｜標籤"></dt>
-              <dd data-content-key="劇情主題｜關鍵詞01｜說明"></dd>
-            </div>
-            <div class="world-keyword">
-              <dt data-content-key="劇情主題｜關鍵詞02｜標籤"></dt>
-              <dd data-content-key="劇情主題｜關鍵詞02｜說明"></dd>
-            </div>
-            <div class="world-keyword">
-              <dt data-content-key="劇情主題｜關鍵詞03｜標籤"></dt>
-              <dd data-content-key="劇情主題｜關鍵詞03｜說明"></dd>
-            </div>
-          </dl>
-        </aside>
       </section>
 
-      <!-- 3. 核心劇情主題 -->
-      <section class="world-section world-themes" aria-labelledby="worldThemesTitle" data-reveal>
-        <div class="world-section__head">
-          <p class="world-eyebrow" data-content-key="劇情主題｜核心主題｜英文眉標"></p>
-          <h2 class="world-section__title" id="worldThemesTitle" data-content-key="劇情主題｜核心主題｜標題"></h2>
-          <p class="world-section__intro" data-content-key="劇情主題｜核心主題｜引言"></p>
-        </div>
-
-        <div class="theme-grid">
-          <article class="theme-card">
-            <span class="theme-card__index" data-content-key="劇情主題｜核心主題01｜編號"></span>
-            <h3 class="theme-card__title" data-content-key="劇情主題｜核心主題01｜標題"></h3>
-            <p class="theme-card__body" data-content-key="劇情主題｜核心主題01｜說明"></p>
-          </article>
-          <article class="theme-card">
-            <span class="theme-card__index" data-content-key="劇情主題｜核心主題02｜編號"></span>
-            <h3 class="theme-card__title" data-content-key="劇情主題｜核心主題02｜標題"></h3>
-            <p class="theme-card__body" data-content-key="劇情主題｜核心主題02｜說明"></p>
-          </article>
-          <article class="theme-card">
-            <span class="theme-card__index" data-content-key="劇情主題｜核心主題03｜編號"></span>
-            <h3 class="theme-card__title" data-content-key="劇情主題｜核心主題03｜標題"></h3>
-            <p class="theme-card__body" data-content-key="劇情主題｜核心主題03｜說明"></p>
-          </article>
-        </div>
-      </section>
-
-      <!-- 4. 四季花信互動軸（連動 content.json 中的十二月令資料） -->
-      <section class="world-section world-seasons" aria-labelledby="worldSeasonsTitle" data-reveal>
-        <div class="world-section__head">
-          <p class="world-eyebrow" data-content-key="劇情主題｜四季流轉｜英文眉標"></p>
-          <h2 class="world-section__title" id="worldSeasonsTitle" data-content-key="劇情主題｜四季流轉｜標題"></h2>
-          <p class="world-section__intro" data-content-key="劇情主題｜四季流轉｜引言"></p>
-        </div>
-
-        <div class="season-tabs" id="seasonTabs" role="tablist" data-content-key="劇情主題｜四季流轉｜無障礙名稱" data-content-attribute="aria-label"></div>
-
-        <div class="season-panel" id="seasonPanel" role="tabpanel" aria-live="polite">
-          <div class="season-panel__header">
-            <p class="season-panel__en" id="seasonEn"></p>
-            <h3 class="season-panel__title" id="seasonTitle"></h3>
-            <p class="season-panel__desc" id="seasonDesc"></p>
-          </div>
-          <div class="season-flowers" id="seasonFlowers"></div>
-        </div>
-      </section>
-
-      <!-- 5. 故事脈絡篇章 -->
-      <section class="world-section world-chapters" aria-labelledby="worldChaptersTitle" data-reveal>
+      <!-- 3. 故事脈絡篇章（主要資訊與文字內容區塊） -->
+      <section class="world-section world-chapters" id="worldChapters" aria-labelledby="worldChaptersTitle" data-reveal>
         <div class="world-section__head">
           <p class="world-eyebrow" data-content-key="劇情主題｜故事脈絡｜英文眉標"></p>
           <h2 class="world-section__title" id="worldChaptersTitle" data-content-key="劇情主題｜故事脈絡｜標題"></h2>
@@ -173,7 +102,7 @@
         </ol>
       </section>
 
-      <!-- 6. 延伸閱讀與導流 -->
+      <!-- 4. 延伸閱讀與導流 -->
       <section class="world-section world-cta" aria-labelledby="worldCtaTitle" data-reveal>
         <div class="world-cta__card">
           <p class="world-eyebrow" data-content-key="劇情主題｜延伸閱讀｜英文眉標"></p>
