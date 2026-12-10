@@ -6,12 +6,13 @@ body[data-page="world"] {
   --world-subtle: rgba(243, 237, 226, 0.5);
   --world-surface: rgba(19, 34, 28, 0.58);
   --world-surface-strong: rgba(24, 42, 34, 0.78);
+  --world-accent: #e3b6b3;
 }
 
 body[data-page="world"] .world-main {
   position: relative;
   z-index: 2;
-  width: min(1080px, calc(100% - 48px));
+  width: min(1120px, calc(100% - 48px));
   margin: 0 auto;
   padding: 0 0 96px;
 }
@@ -184,126 +185,156 @@ body[data-page="world"] .world-body:last-child {
   margin-bottom: 0;
 }
 
-/* 3. 故事脈絡篇章（主要資訊與文字區塊） */
-body[data-page="world"] .chapter-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* 3. 四季花信互動軸（頁面主要資訊區） */
+body[data-page="world"] .season-tabs {
   display: grid;
-  gap: 22px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
 }
 
-body[data-page="world"] .chapter-item {
-  display: grid;
-  grid-template-columns: 148px minmax(0, 1fr);
-  gap: 24px;
-  align-items: start;
-  padding: 32px 34px;
-  border-radius: 16px;
-  border: 1px solid rgba(212, 194, 140, 0.18);
-  background: var(--world-surface);
-  backdrop-filter: blur(8px);
-  transition: border-color 0.3s ease, background-color 0.3s ease;
+body[data-page="world"] .season-tab {
+  appearance: none;
+  cursor: pointer;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(212, 194, 140, 0.2);
+  background: rgba(17, 30, 24, 0.5);
+  color: var(--world-muted);
+  text-align: left;
+  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
 }
 
-body[data-page="world"] .chapter-item:hover {
-  border-color: rgba(212, 194, 140, 0.38);
-  background: var(--world-surface-strong);
+body[data-page="world"] .season-tab:hover {
+  border-color: rgba(212, 194, 140, 0.45);
+  color: var(--world-ink);
 }
 
-body[data-page="world"] .chapter-item__num {
-  padding-top: 4px;
-  font-family: 'Manrope', sans-serif;
-  font-size: 0.78rem;
-  letter-spacing: 0.22em;
+body[data-page="world"] .season-tab[aria-selected="true"] {
+  border-color: var(--world-gold);
+  background: linear-gradient(150deg, rgba(212, 194, 140, 0.16), rgba(24, 42, 34, 0.82));
+  color: var(--world-ink);
+  transform: translateY(-2px);
+}
+
+body[data-page="world"] .season-tab__name {
+  display: block;
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+body[data-page="world"] .season-tab__months {
+  display: block;
+  margin-top: 4px;
+  font-family: 'Noto Serif TC', serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
   color: var(--world-gold);
 }
 
-body[data-page="world"] .chapter-item__body h3 {
-  margin: 0 0 12px;
+body[data-page="world"] .season-panel {
+  padding: 36px 32px;
+  border-radius: 18px;
+  border: 1px solid var(--world-gold-soft);
+  background: linear-gradient(165deg, rgba(23, 39, 32, 0.76), rgba(15, 27, 22, 0.64));
+  backdrop-filter: blur(10px);
+}
+
+body[data-page="world"] .season-panel__en {
+  margin: 0 0 8px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.26em;
+  color: var(--world-gold);
+}
+
+body[data-page="world"] .season-panel__title {
+  margin: 0;
   font-family: 'Noto Serif TC', serif;
-  font-size: 1.24rem;
+  font-size: 1.45rem;
   font-weight: 500;
   letter-spacing: 0.12em;
   color: var(--world-ink);
 }
 
-body[data-page="world"] .chapter-item__body p {
-  margin: 0;
+body[data-page="world"] .season-panel__desc {
+  margin: 12px 0 30px;
+  max-width: 46em;
   font-family: 'Noto Serif TC', serif;
   font-size: 0.96rem;
-  line-height: 2;
-  letter-spacing: 0.04em;
+  line-height: 1.95;
   color: var(--world-muted);
 }
 
-/* 4. 延伸閱讀 CTA */
-body[data-page="world"] .world-cta__card {
-  padding: 56px 32px;
-  border-radius: 20px;
-  border: 1px solid var(--world-gold-soft);
-  background: radial-gradient(circle at top center, rgba(212, 194, 140, 0.12), rgba(18, 33, 27, 0.72) 68%);
-  text-align: center;
+body[data-page="world"] .season-flowers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
 }
 
-body[data-page="world"] .world-cta__title {
-  margin: 0;
+body[data-page="world"] .season-flower {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(212, 194, 140, 0.16);
+  background: rgba(13, 24, 20, 0.54);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+}
+
+body[data-page="world"] .season-flower:hover {
+  transform: translateY(-3px);
+  border-color: rgba(212, 194, 140, 0.45);
+  background: rgba(20, 36, 29, 0.72);
+}
+
+body[data-page="world"] .season-flower__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
   font-family: 'Noto Serif TC', serif;
-  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--world-gold);
+}
+
+body[data-page="world"] .season-flower__name {
+  margin: 12px 0 4px;
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.25rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   color: var(--world-ink);
 }
 
-body[data-page="world"] .world-cta__desc {
-  margin: 14px auto 30px;
-  max-width: 34em;
+body[data-page="world"] .season-flower__sub {
+  margin: 0 0 14px;
   font-family: 'Noto Serif TC', serif;
-  font-size: 0.96rem;
-  line-height: 1.9;
+  font-size: 0.84rem;
+  letter-spacing: 0.1em;
+  color: var(--world-accent);
+}
+
+body[data-page="world"] .season-flower__quote {
+  margin: 0 0 18px;
+  flex: 1;
+  font-family: 'Noto Serif TC', serif;
+  font-size: 0.88rem;
+  line-height: 1.85;
   color: var(--world-muted);
 }
 
-body[data-page="world"] .world-cta__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-}
-
-body[data-page="world"] .world-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 13px 28px;
-  border-radius: 999px;
-  text-decoration: none;
-  font-family: 'Manrope', 'Noto Serif TC', sans-serif;
-  font-size: 0.82rem;
-  letter-spacing: 0.18em;
-  transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-}
-
-body[data-page="world"] .world-btn--primary {
-  border: 1px solid var(--world-gold);
-  background: rgba(212, 194, 140, 0.16);
-  color: var(--world-ink);
-}
-
-body[data-page="world"] .world-btn--primary:hover {
-  transform: translateY(-2px);
-  background: rgba(212, 194, 140, 0.28);
-}
-
-body[data-page="world"] .world-btn--ghost {
-  border: 1px solid rgba(243, 237, 226, 0.24);
-  color: var(--world-muted);
-}
-
-body[data-page="world"] .world-btn--ghost:hover {
-  transform: translateY(-2px);
-  border-color: rgba(243, 237, 226, 0.5);
-  color: var(--world-ink);
+body[data-page="world"] .season-flower__link {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--world-gold);
+  opacity: 0.84;
 }
 
 /* 頁尾 */
@@ -323,6 +354,16 @@ body[data-page="world"] .world-footer {
 }
 
 /* 響應式 */
+@media (max-width: 960px) {
+  body[data-page="world"] .season-flowers {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-page="world"] .season-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 900px) {
   body[data-page="world"] .world-hero {
     min-height: calc(100vh - 112px);
@@ -341,9 +382,7 @@ body[data-page="world"] .world-footer {
     padding: 56px 0;
   }
 
-  body[data-page="world"] .chapter-item {
-    grid-template-columns: 1fr;
-    gap: 10px;
+  body[data-page="world"] .season-panel {
     padding: 24px 20px;
   }
 
