@@ -23,7 +23,7 @@ img { display: block; max-width: 100%; }
 .experience { position: relative; min-height: 100vh; min-height: 100svh; min-height: 100dvh; opacity: 0; visibility: hidden; transition: opacity 1s ease, visibility 1s ease; }
 body.is-entered .experience { opacity: 1; visibility: visible; }
 .site-header { min-height: 88px; padding: 0 var(--page-pad); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(210,190,151,.16); color: rgba(235,232,222,.72); letter-spacing: .16em; font-size: 15px; }
-.site-header__brand { display: flex; align-items: center; gap: 14px; font-family: var(--serif); font-size: 19px; letter-spacing: .25em; color: var(--ink); }
+.site-header__brand { display: flex; align-items: center; gap: 14px; font-family: var(--serif); font-size: 19px; letter-spacing: .25em; color: var(--ink); text-decoration: none; }
 .brand-mark { color: var(--gold); font-size: 25px; }
 .site-header__meta { color: rgba(222,224,224,.42); }
 .site-header__meta span { padding: 0 8px; color: var(--gold); }
